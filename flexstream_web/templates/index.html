@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlexStream Player</title>
+<style>
+    body { background: #121212; color: #f1f1f1; font-family: Arial, sans-serif; text-align: center; }
+    input, button { padding: 10px; margin: 5px; border-radius: 5px; border: none; }
+    input { width: 150px; }
+    button { background: #6200ea; color: white; cursor: pointer; }
+    button:hover { background: #3700b3; }
+    video { margin-top: 20px; max-width: 90%; border-radius: 8px; box-shadow: 0 0 10px #000; }
+    form { margin-top: 30px; }
+    h1 { margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>🎬 FlexStream Player</h1>
+<form method="POST">
+    <input type="text" name="title" placeholder="Title" required>
+    <input type="text" name="season" placeholder="Season (if series)">
+    <input type="text" name="episode" placeholder="Episode (if series)">
+    <button type="submit">Watch</button>
+</form>
+
+{% if error %}
+<p style="color: #ff5252;">⚠️ {{ error }}</p>
+{% endif %}
+
+{% if video_url %}
+<h2>Streaming now:</h2>
+<video controls autoplay>
+    <source src="{{ video_url }}" type="application/x-mpegURL">
+    Your browser does not support HTML5 video.
+</video>
+{% endif %}
+</body>
+</html>
